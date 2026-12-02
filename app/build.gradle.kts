@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.alenia.mnemis"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.alenia.mnemis"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 47
         versionName = "1.0.9"
 
