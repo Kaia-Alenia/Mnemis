@@ -11,8 +11,8 @@ android {
         applicationId = "com.alenia.mnemis"
         minSdk = 24
         targetSdk = 36
-        versionCode = 47
-        versionName = "1.0.9"
+        versionCode = 48
+        versionName = "1.0.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -36,11 +36,18 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Google Play build: no in-app self-updater. Google Play forbids
+            // REQUEST_INSTALL_PACKAGES for self-updates (updates must come
+            // through Play), so the release build disables the updater and
+            // does not declare the permission (see src/debug/AndroidManifest.xml).
+            buildConfigField("boolean", "SELF_UPDATE_ENABLED", "false")
         }
         debug {
             applicationIdSuffix = ""
             isDebuggable = true
             signingConfig = signingConfigs.getByName("sharedDebug")
+            // GitHub / sideloaded build: the in-app self-updater stays enabled.
+            buildConfigField("boolean", "SELF_UPDATE_ENABLED", "true")
         }
     }
 

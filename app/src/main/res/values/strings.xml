@@ -50,6 +50,7 @@
     <string name="updater_check_button">Check for updates</string>
     <string name="updater_up_to_date">Mnemis is up to date</string>
     <string name="updater_check_failed">Could not check for updates</string>
+    <string name="updater_play_managed">Updates are handled by Google Play</string>
     <string name="updater_available_title">New version %1$s available</string>
     <string name="updater_default_notes">A new Mnemis release is available on GitHub.</string>
     <string name="updater_download_action">Download</string>

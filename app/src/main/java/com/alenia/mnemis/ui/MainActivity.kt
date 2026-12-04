@@ -441,6 +441,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkAppUpdates(manual: Boolean) {
+        // Google Play build: the in-app self-updater is disabled (Google Play
+        // forbids REQUEST_INSTALL_PACKAGES for self-updates). Updates come
+        // through Play; never check GitHub, download, or offer an update here.
+        if (!BuildConfig.SELF_UPDATE_ENABLED) {
+            if (manual) {
+                Toast.makeText(this, R.string.updater_play_managed, Toast.LENGTH_SHORT).show()
+            }
+            return
+        }
         lifecycleScope.launch {
             val result = MnemisUpdater.checkForUpdates(BuildConfig.VERSION_NAME)
             result.onSuccess { update ->
